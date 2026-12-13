@@ -993,3 +993,5 @@ html, body { overflow-anchor: none; }
 .faq-list .pd-acc.ph-copy p { color: var(--tbd); }
 .faq-more { font-family: var(--serif); font-size: 20px; display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap; }
 @media (max-width: 900px) { .faq-sec { grid-template-columns: 1fr; } .faq-idx { position: static; grid-auto-flow: column; overflow-x: auto; gap: 22px; padding-bottom: 6px; } .faq-idx a { white-space: nowrap; font-size: 18px; } }
+/* Home intro: paragraph lines up with "I'm Mary Galske" (Dec 13) */
+.ed-intro .lede, .ed-intro .sig { margin-left: 0; }
