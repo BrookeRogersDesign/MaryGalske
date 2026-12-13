@@ -1,0 +1,218 @@
+/* Mary Galske — site behaviour: sticky header, reveals, and the journal "book". */
+
+// Journal entries come from Mary's Substack (marygalske.substack.com).
+// Teaser copy is placeholder written for layout. Swap in Mary's own opening lines.
+const ARTICLES = [
+  {
+    num: "I", cat: "Essays",
+    title: "Remembering the Ghost of <em>August</em>",
+    sub: "An account of the shadow side I found living in my drafts",
+    date: "1st December 2026",
+    img: "img/MG_Gallery8.jpg", cap: "In the studio, late summer",
+    url: "https://marygalske.substack.com/p/remembering-the-ghost-of-august",
+    body: [
+      "There is an essay in my drafts folder from August that I never published. Reading it again now, I barely recognise the woman who wrote it, and I recognise her completely.",
+      "What felt like an ending at the time was really a season of drawing new lines: about what I will carry, and what I am finally ready to set down."
+    ]
+  },
+  {
+    num: "II", cat: "Essays",
+    title: "Accepting the Invitation to <em>Slow Down</em>",
+    sub: "A modern cure for modern problems",
+    date: "15th November 2026",
+    img: "img/MG_Gallery3.jpg", cap: "Afternoon light, Milan",
+    url: "https://marygalske.substack.com/p/accepting-the-invitation-to-slow",
+    body: [
+      "I have stopped saying “quickly.” Not as a rule, more as an experiment: what happens when the checkout line, the walk, the morning coffee are allowed to take as long as they take?",
+      "The pause, it turns out, is always on offer. We only have to accept it."
+    ]
+  },
+  {
+    num: "III", cat: "Reading Lists",
+    title: "Short Stories for When the Veil Is <em>Thin</em>",
+    sub: "Supernatural, historical, and literary",
+    date: "31st October 2026",
+    img: "img/MG_Gallery10.jpg", cap: "Sketchbook and roses",
+    url: "https://marygalske.substack.com/p/short-stories-for-when-the-veil-is",
+    body: [
+      "Seven stories, each short enough for a single cup of tea, chosen for atmosphere over gore. Dickens, Saki, Maupassant, Hesse and a few more.",
+      "Light a candle, pull a blanket over your knees, and read them aloud if you are brave."
+    ]
+  },
+  {
+    num: "IV", cat: "Essays",
+    title: "Unexpected <em>Resolution</em>",
+    sub: "A Sunday in October at Great Island Park",
+    date: "28th October 2026",
+    img: "img/MG_Gallery5-1.jpg", cap: "Easel by the window",
+    url: "https://marygalske.substack.com/p/unexpected-resolution",
+    body: [
+      "It began with a migraine and a dream: the conversation I never got to have, finally spoken out loud while I slept.",
+      "By Sunday I was walking the water's edge at Great Island, lighter in a way I could not yet explain."
+    ]
+  }
+];
+
+// ---------- header border on scroll ----------
+const header = document.querySelector(".site-header");
+if (header) {
+  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+}
+
+// ---------- reveal on scroll ----------
+const io = "IntersectionObserver" in window
+  ? new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" })
+  : null;
+document.querySelectorAll(".rv").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
+
+// ---------- the book ----------
+const overlay = document.createElement("div");
+overlay.className = "book-overlay";
+overlay.setAttribute("role", "dialog");
+overlay.setAttribute("aria-modal", "true");
+overlay.setAttribute("aria-label", "Journal entry");
+overlay.innerHTML = `
+  <div class="book">
+    <button class="book-close" type="button">Close ✕</button>
+    <article class="page-r"><div class="page-r__scroll"></div></article>
+    <div class="spine"></div>
+    <div class="cover">
+      <div class="cover__front"></div>
+      <div class="cover__back"></div>
+    </div>
+  </div>`;
+document.body.appendChild(overlay);
+
+const $scroll = overlay.querySelector(".page-r__scroll");
+const $front = overlay.querySelector(".cover__front");
+const $back = overlay.querySelector(".cover__back");
+const $close = overlay.querySelector(".book-close");
+let lastFocus = null;
+let timers = [];
+
+function openBook(i) {
+  const a = ARTICLES[i];
+  if (!a) return;
+  lastFocus = document.activeElement;
+  $front.innerHTML = `
+        <span class="ct">${a.title}</span>
+    <span class="cm">Mary Galske &nbsp;·&nbsp; The Journal</span>`;
+  $back.innerHTML = `<img src="${a.img}" alt=""><span class="cap">${a.cap}</span>`;
+  $scroll.innerHTML = `
+    <img class="mob-img" src="${a.img}" alt="">
+    <span class="cat"><em>${a.cat}</em></span>
+    <h2 class="h2">${a.title}</h2>
+    <p class="sub">${a.sub}</p>
+    <div class="by">
+      <div><div class="label">Words</div><div class="v">Mary <em>Galske</em></div></div>
+      <div><div class="label">The Journal</div><div class="v"><em>${a.cat}</em></div></div>
+      <div><div class="label">Published</div><div class="v">${a.date}</div></div>
+    </div>
+    <div class="txt">${a.body.map((p) => `<p>${p}</p>`).join("")}</div>
+    <div class="foot">
+      <span class="folio"></span>
+      <a class="link" href="${a.url}" target="_blank" rel="noopener">Continue on Substack <span class="arr">→</span></a>
+    </div>`;
+  $scroll.scrollTop = 0;
+  timers.forEach(clearTimeout);
+  document.documentElement.style.overflow = "hidden";
+  overlay.classList.add("is-on");
+  // let the closed book settle, then lift the cover
+  timers.push(setTimeout(() => overlay.classList.add("is-open"), 520));
+  timers.push(setTimeout(() => $close.focus(), 900));
+}
+
+function closeBook() {
+  timers.forEach(clearTimeout);
+  overlay.classList.remove("is-open");
+  timers.push(setTimeout(() => {
+    overlay.classList.remove("is-on");
+    document.documentElement.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }, 900));
+}
+
+$close.addEventListener("click", closeBook);
+overlay.addEventListener("click", (e) => { if (e.target === overlay) closeBook(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && overlay.classList.contains("is-on")) closeBook(); });
+document.querySelectorAll("[data-article]").forEach((el) => {
+  el.addEventListener("click", (e) => { e.preventDefault(); openBook(+el.dataset.article); });
+});
+
+// ---------- journal filters ----------
+document.querySelectorAll(".filters button").forEach((b) => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".filters button").forEach((x) => x.classList.toggle("is-active", x === b));
+    const f = b.dataset.filter;
+    document.querySelectorAll(".latest [data-article]").forEach((card) => {
+      card.style.display = !f || ARTICLES[+card.dataset.article].cat === f ? "" : "none";
+    });
+  });
+});
+
+// ---------- commission form (prototype: shows a note, sends nothing) ----------
+document.querySelectorAll(".cform").forEach((f) => {
+  f.addEventListener("submit", (e) => {
+    e.preventDefault();
+    f.querySelector(".done").hidden = false;
+    f.querySelector(".btn").disabled = true;
+  });
+});
+
+// ---------- mobile menu ----------
+const menuBtn = document.querySelector(".menu-btn");
+if (menuBtn) {
+  const romans = ["I", "II", "III", "IV", "V", "VI"];
+  const links = [...document.querySelectorAll(".site-header nav a:not(.shop)")];
+  const shop = document.querySelector(".site-header nav a.shop");
+  const mm = document.createElement("div");
+  mm.className = "mmenu";
+  mm.id = "mobile-menu";
+  mm.setAttribute("aria-label", "Menu");
+  const dxCols = [...document.querySelectorAll(".dx-index .dx-col")];
+  if (dxCols.length) {
+    // phone menu matches the desktop index: same groups, same big grey sans links
+    mm.classList.add("mm-index");
+    mm.innerHTML = `<nav class="mm-groups">${dxCols.map((c) => `<div class="mm-g"><span class="mm-k">${c.querySelector(".dx-k").textContent}</span>${[...c.querySelectorAll("a")].map((a) => a.outerHTML).join("")}</div>`).join("")}</nav>
+    <div class="mm-foot"><span>Milan &amp; Connecticut</span><span><a href="https://www.instagram.com/marygalskeart" target="_blank" rel="noopener">Instagram</a> &nbsp;·&nbsp; <a href="https://marygalske.substack.com" target="_blank" rel="noopener">Substack</a></span></div>`;
+  } else mm.innerHTML = `
+    <nav class="mm-links">${links.map((a, i) =>
+      `<a href="${a.getAttribute("href")}"${a.hasAttribute("aria-current") ? ' aria-current="page"' : ""}>${a.textContent}</a>`).join("")}</nav>
+    ${shop ? `<a class="mm-shop" href="${shop.getAttribute("href")}">Shop Art</a>` : ""}
+    <div class="mm-foot"><span>Milan &amp; Connecticut</span><span><a href="https://www.instagram.com/marygalskeart" target="_blank" rel="noopener">Instagram</a> &nbsp;·&nbsp; <a href="https://marygalske.substack.com" target="_blank" rel="noopener">Substack</a></span></div>`;
+  document.body.appendChild(mm);
+  const setMenu = (on) => {
+    mm.classList.toggle("is-on", on);
+    document.documentElement.classList.toggle("menu-open", on);
+    menuBtn.textContent = on ? "Close" : "Menu";
+    menuBtn.setAttribute("aria-expanded", on);
+  };
+  menuBtn.addEventListener("click", () => setMenu(!mm.classList.contains("is-on")));
+  mm.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mm.classList.contains("is-on")) setMenu(false); });
+}
+
+// ---------- desktop index menu: sticky, slims down after scrolling ----------
+(() => {
+  const dx = document.querySelector(".dx-index");
+  if (!dx) return;
+  let on = false, full = 0;
+  const setH = () => { if (!on) document.documentElement.style.setProperty("--dx-h", dx.offsetHeight + "px"); };
+  setH(); addEventListener("load", setH); document.fonts && document.fonts.ready.then(setH); addEventListener("resize", setH);
+  const measure = () => { if (!on) full = dx.offsetHeight; };
+  const tick = () => {
+    const c = on ? scrollY > 40 : scrollY > 160;           // a little give so it doesn't flicker
+    if (c === on) return;
+    if (c) measure();
+    on = c; dx.classList.toggle("is-compact", c);
+    // keep the page from jumping when the menu shrinks
+    dx.style.marginBottom = c ? Math.max(0, full - dx.offsetHeight) + "px" : "";
+  };
+  addEventListener("scroll", tick, { passive: true });
+  addEventListener("resize", () => { if (on) { dx.classList.remove("is-compact"); full = dx.offsetHeight; dx.classList.add("is-compact"); dx.style.marginBottom = Math.max(0, full - dx.offsetHeight) + "px"; } });
+  tick();
+})();
