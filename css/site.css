@@ -977,3 +977,5 @@ html.menu-open .site-header { z-index: 70; border-color: transparent; background
 .ct-info dd { margin: 0; font-family: var(--serif); font-size: 18px; color: var(--ink); }
 .contact-page .cform textarea { min-height: 200px; }
 @media (max-width: 900px) { .ct-grid { grid-template-columns: 1fr; } }
+/* Chrome scroll anchoring: don't anchor to the sticky menu, or shrinking it yanks the page back to the top (Dec 13) */
+html, body { overflow-anchor: none; }
