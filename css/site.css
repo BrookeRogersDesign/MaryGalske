@@ -979,3 +979,17 @@ html.menu-open .site-header { z-index: 70; border-color: transparent; background
 @media (max-width: 900px) { .ct-grid { grid-template-columns: 1fr; } }
 /* Chrome scroll anchoring: don't anchor to the sticky menu, or shrinking it yanks the page back to the top (Dec 13) */
 html, body { overflow-anchor: none; }
+/* FAQ & Policies (Dec 13) */
+.faq-sec { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(40px, 8vw, 120px); border-top: 1px solid var(--line); padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(90px, 11vw, 160px); }
+.faq-idx { position: sticky; top: 90px; align-self: start; display: grid; gap: 12px; }
+.faq-idx a { font: 300 clamp(20px, 1.8vw, 26px)/1.2 var(--sans); letter-spacing: -0.02em; color: var(--muted); }
+.faq-idx a:hover { color: var(--ink); }
+.faq-body { display: grid; gap: clamp(56px, 6vw, 88px); }
+.faq-group { scroll-margin-top: 90px; }
+.faq-h { font: 400 clamp(30px, 3vw, 42px)/1.1 var(--serif); color: var(--ink); margin: 0 0 18px; }
+.faq-list { border-top: 1px solid var(--line); }
+.faq-list .pd-acc { border-bottom: 1px solid var(--line); padding: 20px 0; }
+.faq-list .pd-acc p { font-family: var(--serif); font-size: 19px; line-height: 1.55; color: var(--text); margin: 14px 0 0; max-width: 38em; }
+.faq-list .pd-acc.ph-copy p { color: var(--tbd); }
+.faq-more { font-family: var(--serif); font-size: 20px; display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap; }
+@media (max-width: 900px) { .faq-sec { grid-template-columns: 1fr; } .faq-idx { position: static; grid-auto-flow: column; overflow-x: auto; gap: 22px; padding-bottom: 6px; } .faq-idx a { white-space: nowrap; font-size: 18px; } }
