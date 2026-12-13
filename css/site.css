@@ -995,3 +995,6 @@ html, body { overflow-anchor: none; }
 @media (max-width: 900px) { .faq-sec { grid-template-columns: 1fr; } .faq-idx { position: static; grid-auto-flow: column; overflow-x: auto; gap: 22px; padding-bottom: 6px; } .faq-idx a { white-space: nowrap; font-size: 18px; } }
 /* Home intro: paragraph lines up with "I'm Mary Galske" (Dec 13) */
 .ed-intro .lede, .ed-intro .sig { margin-left: 0; }
+/* No widows: never leave one word alone on the last line (Dec 13) */
+p, li, dd, figcaption, blockquote, .lede, .body, .say, .mi-say { text-wrap: pretty; }
+h1, h2, h3, h4, .display, .h2, .say { text-wrap: balance; }

@@ -220,3 +220,28 @@ if (menuBtn) {
   addEventListener("resize", () => { if (on) { dx.classList.remove("is-compact"); full = dx.offsetHeight; dx.classList.add("is-compact"); dx.style.marginBottom = Math.max(0, full - dx.offsetHeight) + "px"; } });
   tick();
 })();
+
+// ---------- no widows: glue the last two words of text blocks together (Dec 13) ----------
+(() => {
+  const sel = "p, h1, h2, h3, h4, li, dd, figcaption, blockquote, .lede, .say, .mi-say, .t, .cap";
+  const glue = (el) => {
+    if (el.dataset.nw || el.querySelector("p, div, ul, ol, input, select, textarea, button, img, svg")) return;
+    el.dataset.nw = 1;
+    if ((el.textContent.trim().match(/\S+/g) || []).length < 4) return;
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+    let seenWord = false;
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const t = nodes[i].nodeValue;
+      const trimmed = seenWord ? t : t.replace(/\s+$/, "");
+      if (!seenWord && !trimmed) continue;
+      const k = trimmed.search(/\s\S*$/);
+      if (k > 0 || (k === 0 && seenWord)) { nodes[i].nodeValue = t.slice(0, k) + " " + t.slice(k + 1); return; }
+      if (k === 0) { nodes[i].nodeValue = " " + t.slice(1); return; }
+      seenWord = true;
+    }
+  };
+  const run = (root) => root.querySelectorAll(sel).forEach(glue);
+  run(document);
+  new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) { if (n.matches(sel)) glue(n); run(n); } }))).observe(document.body, { childList: true, subtree: true });
+})();
