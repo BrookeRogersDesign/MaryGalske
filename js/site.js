@@ -126,6 +126,7 @@ function openBook(i) {
   timers.push(setTimeout(() => $close.focus(), 900));
 }
 
+addEventListener("pageshow", () => { if (!overlay.classList.contains("is-on")) document.documentElement.style.overflow = ""; });
 function closeBook() {
   timers.forEach(clearTimeout);
   overlay.classList.remove("is-open");
@@ -194,6 +195,9 @@ if (menuBtn) {
   menuBtn.addEventListener("click", () => setMenu(!mm.classList.contains("is-on")));
   mm.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mm.classList.contains("is-on")) setMenu(false); });
+  // never leave the page scroll-locked: close the phone menu if the window grows to desktop or the page is restored from history
+  matchMedia("(min-width: 901px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+  addEventListener("pageshow", () => setMenu(false));
 }
 
 // ---------- desktop index menu: sticky, slims down after scrolling ----------
