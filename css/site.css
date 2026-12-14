@@ -998,3 +998,5 @@ html, body { overflow-anchor: none; }
 /* No widows: never leave one word alone on the last line (Dec 13) */
 p, li, dd, figcaption, blockquote, .lede, .body, .say, .mi-say { text-wrap: pretty; }
 h1, h2, h3, h4, .display, .h2, .say { text-wrap: balance; }
+.steps.steps--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .steps.steps--3 { grid-template-columns: 1fr; } }
