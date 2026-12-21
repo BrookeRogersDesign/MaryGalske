@@ -1025,3 +1025,13 @@ h1, h2, h3, h4, .display, .h2, .say { text-wrap: balance; }
 .st-about .ph img { object-position: 50% 75%; }
 .st-about-copy { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(32px, 4vw, 64px); }
 @media (max-width: 900px) { .st-about { grid-template-columns: minmax(0, 1fr); } }
+/* About: photo, type and spacing all scale together with the window */
+.st-about .ph { width: 100%; min-height: 100%; position: relative; }
+.st-about .ph img { position: absolute; inset: 0; }
+@media (min-width: 901px) {
+  .st-about { gap: 5.5vw; padding-top: 4.5vw; }
+  .st-about .st-say { font-size: clamp(30px, 3.4vw, 72px); }
+  .st-about .st-body { gap: clamp(12px, 1.4vw, 28px); }
+  .st-about .st-body p { font-size: clamp(15px, 1.32vw, 27px); }
+  .st-about-copy { gap: 2.6vw; }
+}
