@@ -1000,3 +1000,21 @@ p, li, dd, figcaption, blockquote, .lede, .body, .say, .mi-say { text-wrap: pret
 h1, h2, h3, h4, .display, .h2, .say { text-wrap: balance; }
 .steps.steps--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 900px) { .steps.steps--3 { grid-template-columns: 1fr; } }
+
+/* ===== Real project + Milan photos (Dec 21) ===== */
+.p-wide { aspect-ratio: 3 / 2; overflow: hidden; }
+.p-title--top { padding-top: clamp(48px, 6vw, 90px); }
+.p-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+.p-trio .ph { aspect-ratio: 3 / 4; overflow: hidden; }
+.proj-row { scroll-margin-top: 110px; }
+.mi-trip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+.mi-trip .ph, .mi-city-row .ph { aspect-ratio: 3 / 4; overflow: hidden; }
+.mi-city { padding-top: clamp(80px, 10vw, 150px); padding-bottom: clamp(80px, 10vw, 150px); }
+.mi-city-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+@media (max-width: 900px) {
+  .p-trio { grid-template-columns: 1fr; }
+  .mi-trip { grid-template-columns: 1fr 1fr; }
+  .mi-trip .ph:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
+  .mi-city-row { grid-template-columns: 1fr 1fr; }
+}
+.proj-row .info .link { justify-self: start; }
