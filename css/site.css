@@ -1018,3 +1018,10 @@ h1, h2, h3, h4, .display, .h2, .say { text-wrap: balance; }
   .mi-city-row { grid-template-columns: 1fr 1fr; }
 }
 .proj-row .info .link { justify-self: start; }
+
+/* ===== About v4: one combined opening section (Dec 21) ===== */
+.st-about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 7vw, 120px); align-items: stretch; padding-top: clamp(40px, 5vw, 80px); padding-bottom: clamp(90px, 11vw, 160px); }
+.st-about .ph { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; }
+.st-about .ph img { object-position: 50% 75%; }
+.st-about-copy { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(32px, 4vw, 64px); }
+@media (max-width: 900px) { .st-about { grid-template-columns: minmax(0, 1fr); } }
