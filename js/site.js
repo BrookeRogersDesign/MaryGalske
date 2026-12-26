@@ -1,10 +1,73 @@
 /* Mary Galske — site behaviour: sticky header, reveals, and the journal "book". */
 
 // Journal entries come from Mary's Substack (marygalske.substack.com).
-// Teaser copy is placeholder written for layout. Swap in Mary's own opening lines.
+// 0-3: the essays Mary chose to feature (copy doc, Dec 26). 4-6: her extras. 7-9: earlier entries; their teaser copy is placeholder.
 const ARTICLES = [
   {
     num: "I", cat: "Essays",
+    title: "If you want a full life you need to expand your capacity <em>for&nbsp;grief</em>",
+    sub: "Autumn leaves, train rides, and fresh encounters",
+    date: "13th October 2026",
+    img: "img/essay-grief.jpg", cap: "Autumn in Connecticut",
+    url: "https://marygalske.substack.com/p/if-you-want-a-full-life-you-need",
+    body: ["<span class='ph-copy'>Opening lines to come from Mary.</span>"]
+  },
+  {
+    num: "II", cat: "Essays",
+    title: "I turned 32 in <em>Florence</em>",
+    sub: "Life in Divine Timing",
+    date: "11th May 2026",
+    img: "img/essay-florence.jpg", cap: "Botticelli&rsquo;s Primavera, Florence",
+    url: "https://marygalske.substack.com/p/i-turned-32-in-florence",
+    body: ["<span class='ph-copy'>Opening lines to come from Mary.</span>"]
+  },
+  {
+    num: "III", cat: "Essays",
+    title: "December is for slowing down, introspection, and <em>throwing rocks</em>",
+    sub: "Don’t rush me, I’m <em>Wintering</em>",
+    date: "11th December 2026",
+    img: "img/essay-december.jpg", cap: "On the shoreline",
+    url: "https://marygalske.substack.com/p/december-is-for-slowing-down-introspection",
+    body: ["<span class='ph-copy'>Opening lines to come from Mary.</span>"]
+  },
+  {
+    num: "IV", cat: "Essays",
+    title: "I don&rsquo;t want to be cool <em>anymore</em>",
+    sub: "My nighttime confessional. Read at your own peril.",
+    date: "24th September 2025",
+    img: "img/essay-cool.jpg", cap: "The kitchen, late",
+    url: "https://marygalske.substack.com/p/i-dont-want-to-be-cool-anymore",
+    body: ["<span class='ph-copy'>Opening lines to come from Mary.</span>"]
+  },
+  {
+    num: "V", cat: "Essays",
+    title: "Unexpected <em>Resolution</em>",
+    sub: "A Sunday in October at Great Island Park",
+    date: "28th October 2026",
+    img: "img/essay-resolution.jpg", cap: "Great Island Park",
+    url: "https://marygalske.substack.com/p/unexpected-resolution",
+    body: ["<span class='ph-copy'>Opening lines to come from Mary.</span>"]
+  },
+  {
+    num: "VI", cat: "Essays",
+    title: "Nebraska is for sensory <em>deprivation</em>",
+    sub: "On snowstorms, nervous systems, and not forcing the next chapter",
+    date: "24th February 2026",
+    img: "img/essay-nebraska.jpg", cap: "After the snowstorm",
+    url: "https://marygalske.substack.com/p/nebraska-is-for-sensory-deprivation",
+    body: ["<span class='ph-copy'>Opening lines to come from Mary.</span>"]
+  },
+  {
+    num: "VII", cat: "Essays",
+    title: "What it feels like to be <em>loved right</em>",
+    sub: "An Awakening in the Dolomites",
+    date: "30th December 2025",
+    img: "img/essay-loved.jpg", cap: "The Dolomites",
+    url: "https://marygalske.substack.com/p/what-it-feels-like-to-be-loved-right",
+    body: ["<span class='ph-copy'>Opening lines to come from Mary.</span>"]
+  },
+  {
+    num: "VIII", cat: "Essays",
     title: "Remembering the Ghost of <em>August</em>",
     sub: "An account of the shadow side I found living in my drafts",
     date: "1st December 2026",
@@ -16,7 +79,7 @@ const ARTICLES = [
     ]
   },
   {
-    num: "II", cat: "Essays",
+    num: "IX", cat: "Essays",
     title: "Accepting the Invitation to <em>Slow Down</em>",
     sub: "A modern cure for modern problems",
     date: "15th November 2026",
@@ -28,7 +91,7 @@ const ARTICLES = [
     ]
   },
   {
-    num: "III", cat: "Reading Lists",
+    num: "X", cat: "Reading Lists",
     title: "Short Stories for When the Veil Is <em>Thin</em>",
     sub: "Supernatural, historical, and literary",
     date: "31st October 2026",
@@ -37,18 +100,6 @@ const ARTICLES = [
     body: [
       "Seven stories, each short enough for a single cup of tea, chosen for atmosphere over gore. Dickens, Saki, Maupassant, Hesse and a few more.",
       "Light a candle, pull a blanket over your knees, and read them aloud if you are brave."
-    ]
-  },
-  {
-    num: "IV", cat: "Essays",
-    title: "Unexpected <em>Resolution</em>",
-    sub: "A Sunday in October at Great Island Park",
-    date: "28th October 2026",
-    img: "img/MG_Gallery5-1.jpg", cap: "Easel by the window",
-    url: "https://marygalske.substack.com/p/unexpected-resolution",
-    body: [
-      "It began with a migraine and a dream: the conversation I never got to have, finally spoken out loud while I slept.",
-      "By Sunday I was walking the water's edge at Great Island, lighter in a way I could not yet explain."
     ]
   }
 ];
@@ -179,12 +230,12 @@ if (menuBtn) {
     // phone menu matches the desktop index: same groups, same big grey sans links
     mm.classList.add("mm-index");
     mm.innerHTML = `<nav class="mm-groups">${dxCols.map((c) => `<div class="mm-g"><span class="mm-k">${c.querySelector(".dx-k").textContent}</span>${[...c.querySelectorAll("a")].map((a) => a.outerHTML).join("")}</div>`).join("")}</nav>
-    <div class="mm-foot"><span>Milan &amp; Connecticut</span><span><a href="https://www.instagram.com/marygalskeart" target="_blank" rel="noopener">Instagram</a> &nbsp;·&nbsp; <a href="https://marygalske.substack.com" target="_blank" rel="noopener">Substack</a></span></div>`;
+    <div class="mm-foot"><span>Connecticut &amp; Milan</span><span><a href="https://www.instagram.com/marygalskeart" target="_blank" rel="noopener">Instagram</a> &nbsp;·&nbsp; <a href="https://marygalske.substack.com" target="_blank" rel="noopener">Substack</a></span></div>`;
   } else mm.innerHTML = `
     <nav class="mm-links">${links.map((a, i) =>
       `<a href="${a.getAttribute("href")}"${a.hasAttribute("aria-current") ? ' aria-current="page"' : ""}>${a.textContent}</a>`).join("")}</nav>
     ${shop ? `<a class="mm-shop" href="${shop.getAttribute("href")}">Shop Art</a>` : ""}
-    <div class="mm-foot"><span>Milan &amp; Connecticut</span><span><a href="https://www.instagram.com/marygalskeart" target="_blank" rel="noopener">Instagram</a> &nbsp;·&nbsp; <a href="https://marygalske.substack.com" target="_blank" rel="noopener">Substack</a></span></div>`;
+    <div class="mm-foot"><span>Connecticut &amp; Milan</span><span><a href="https://www.instagram.com/marygalskeart" target="_blank" rel="noopener">Instagram</a> &nbsp;·&nbsp; <a href="https://marygalske.substack.com" target="_blank" rel="noopener">Substack</a></span></div>`;
   document.body.appendChild(mm);
   const setMenu = (on) => {
     mm.classList.toggle("is-on", on);

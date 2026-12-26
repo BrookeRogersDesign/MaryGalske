@@ -1035,3 +1035,12 @@ h1, h2, h3, h4, .display, .h2, .say { text-wrap: balance; }
   .st-about .st-body p { font-size: clamp(15px, 1.32vw, 27px); }
   .st-about-copy { gap: 2.6vw; }
 }
+
+/* ===== Mary's copy doc (Dec 26) ===== */
+.style-band .style-bold { font-weight: 700; color: var(--ink); }
+.ed-art .a4 .ph { aspect-ratio: 2 / 1; }
+.ed-art .a2 .ph { aspect-ratio: 3 / 2; }
+.hero .jr-long { font-size: clamp(36px, 4.4vw, 76px); }
+@media (max-width: 900px) { .og-info { flex-wrap: wrap; gap: 4px 16px; } .og-info .h3 { min-width: 0; } .og-card { min-width: 0; } }
+.og-mat { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.og-mat img { min-height: 0; }
