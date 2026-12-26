@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unexpected friendship — Mary Galske</title>
+<title>Unexpected Friendship — Mary Galske</title>
 <meta name="claude:search" content="A product page for one original oil painting: large image, title, price, details, an add to cart button, shipping notes and more paintings from the collection. Placeholder details in red.">
 <link rel="stylesheet" href="fonts/fonts.css?v=34">
-<link rel="stylesheet" href="css/site.css?v=53">
+<link rel="stylesheet" href="css/site.css?v=55">
 </head>
 <body>
 
@@ -53,17 +53,18 @@
 </header>
 
 <main class="shop">
-  <section class="wrap pd">
+  <section class="wrap pd" data-painting>
     <div class="pd-media">
-      <div class="og-mat pd-main"><img src="img/unexpected-friendship.jpg" alt="Unexpected friendship, oil painting"></div>
+      <div class="og-mat pd-main"><img src="img/art-unexpected-friendship.jpg" alt="Unexpected Friendship, oil painting"></div>
       <div class="pd-thumbs"><div class="ph"><img src="img/MG_Gallery9.jpg" alt="Painting in progress in the studio"></div><div class="ph"><div class="todo"><span>Detail photo to come</span></div></div></div>
     </div>
     <div class="pd-info">
       <a class="label" href="originals.html">← Original Paintings · To Be Alive</a>
-      <h1 class="display">Unexpected <em>friendship</em></h1>
-      <p class="pd-price ph-copy">$4,800</p>
-      <dl class="pd-dl"><dt>Medium</dt><dd class="ph-copy">Oil on canvas</dd><dt>Size</dt><dd>24 × 48 in</dd><dt>Year</dt><dd class="ph-copy">2026</dd><dt>Framing</dt><dd>Unframed</dd></dl>
-      <button type="button" class="btn pd-add" data-add="Unexpected friendship">Add to cart</button>
+      <h1 class="display">Unexpected <em>Friendship</em></h1>
+      <p class="pd-price">$2,300</p>
+      <div class="pd-desc ph-copy"><p>Mary’s description of this painting goes here: the feeling it began with, and the story behind its title.</p><p>A second paragraph can talk about the color, the light and the kind of room it wants to live in.</p></div>
+      <dl class="pd-dl"><dt>Medium</dt><dd>Oil on canvas</dd><dt>Size</dt><dd data-size>24 × 48 in</dd><dt>Year</dt><dd class="ph-copy">2026</dd><dt>Framing</dt><dd data-frame>Unframed</dd></dl>
+      <button type="button" class="btn pd-add" data-add="Unexpected Friendship">Add to cart</button>
       <a class="link" href="commissions.html" style="justify-self:start">Ask about this painting <span class="arr">→</span></a>
       <details class="pd-acc"><summary>About the collection</summary><p><em>To Be Alive</em> is a collection of paintings made in the space between holding on and letting go.</p></details>
       <details class="pd-acc ph-copy"><summary>Shipping &amp; returns</summary><p>Crated and insured. Ships within two weeks from Connecticut.</p></details>
@@ -72,10 +73,10 @@
   </section>
   <section class="wrap pd-more">
     <div class="sec-head"><h2 class="h2">More from <em>To Be Alive</em></h2><a class="link" href="originals.html">All paintings <span class="arr">→</span></a></div>
-    <div class="og-grid og-grid--3">
-      <a class="og-card" href="painting.html"><div class="og-mat"><img src="img/IMAGE01.jpg" alt="" loading="lazy"></div><div class="og-info"><h3 class="h3 ph-copy">Five <em>Roses</em></h3><span class="og-st">Available</span></div></a>
-      <a class="og-card is-sold" href="painting.html"><div class="og-mat"><img src="img/IMAGE04.jpg" alt="" loading="lazy"></div><div class="og-info"><h3 class="h3">How I hold my pain <em>(with grace)</em></h3><span class="og-st">Sold</span></div></a>
-      <a class="og-card" href="painting.html"><div class="og-mat"><img src="img/IMAGE02.jpg" alt="" loading="lazy"></div><div class="og-info"><h3 class="h3">It came to me <em>in a dream</em></h3><span class="og-st">Available</span></div></a>
+    <div class="og-grid og-grid--3" data-more>
+      <a class="og-card" href="painting.html?p=waking-up-from-the-dream"><div class="og-mat"><img src="img/art-waking-up-from-the-dream.jpg" alt="" loading="lazy"></div><div class="og-info"><h3 class="h3">Waking Up from the Dream of Being Lost in the <em>Wrong Connection</em></h3><span class="og-st">Available</span></div></a>
+      <a class="og-card" href="painting.html?p=i-love-our-phone-calls"><div class="og-mat"><img src="img/art-i-love-our-phone-calls.jpg" alt="" loading="lazy"></div><div class="og-info"><h3 class="h3">I Love Our <em>Phone Calls</em></h3><span class="og-st">Available</span></div></a>
+      <a class="og-card" href="painting.html?p=kiss-me-thru-the-phone"><div class="og-mat"><img src="img/art-kiss-me-thru-the-phone.jpg" alt="" loading="lazy"></div><div class="og-info"><h3 class="h3">Kiss Me <em>Thru the Phone</em></h3><span class="og-st">Available</span></div></a>
     </div>
   </section>
 </main>
@@ -105,6 +106,7 @@
 </footer>
 
 <script src="js/site.js?v=46"></script>
+<script src="js/paintings.js?v=2"></script>
 <script src="js/shop.js?v=34"></script>
 </body>
 </html>

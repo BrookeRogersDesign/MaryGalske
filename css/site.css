@@ -1044,3 +1044,8 @@ h1, h2, h3, h4, .display, .h2, .say { text-wrap: balance; }
 @media (max-width: 900px) { .og-info { flex-wrap: wrap; gap: 4px 16px; } .og-info .h3 { min-width: 0; } .og-card { min-width: 0; } }
 .og-mat { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 .og-mat img { min-height: 0; }
+.pd-desc p { margin: 0; font-family: var(--serif); font-size: 18px; line-height: 1.5; }
+.pd-desc p + p { margin-top: 12px; }
+.pd-add:disabled { background: transparent; color: var(--muted); border-color: var(--line); cursor: default; }
+.og-info .og-st { flex: none; }
+.ed-art .a3 .ph { aspect-ratio: 3 / 2; }
